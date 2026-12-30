@@ -1,0 +1,16 @@
+// use prisma-8
+// Contract inferred from the live database schema. Edit as needed, then run `prisma contract emit`.
+
+capabilities {
+  +postgres17
+  +postgresDriver
+}
+
+model Users {
+  id        Int                                         @id(map: "users_pkey") @default(autoincrement())
+  name      String(storage: varchar, length: 100)
+  email     String(storage: varchar, length: 150)       @unique(map: "users_email_key")
+  createdAt DateTime(storage: timestamp, precision: 6)? @default(now()) @map("created_at")
+
+  @@map("users")
+}
